@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOU · Figurinha holográfica (teste)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#e9e6df}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<h1 class="sr-only">Teste de figurinha holográfica do GOU São Miguel Arcanjo com canto descolando</h1>
+<div id="card" style="width:340px;height:440px;border-radius:24px;background:#09142E;position:relative;overflow:hidden;touch-action:none;user-select:none">
+<canvas id="spray" width="680" height="880" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+<svg id="sv" viewBox="0 0 300 340" style="position:absolute;left:20px;top:30px;width:300px;height:340px;overflow:visible;transition:transform .2s ease-out">
+<defs>
+<linearGradient id="holo" gradientUnits="userSpaceOnUse" x1="30" y1="50" x2="270" y2="290" spreadMethod="reflect">
+<stop offset="0" stop-color="#ff6ad5"/><stop offset=".18" stop-color="#ffd36a"/><stop offset=".36" stop-color="#8bff9a"/><stop offset=".54" stop-color="#6ae3ff"/><stop offset=".72" stop-color="#8a7dff"/><stop offset=".9" stop-color="#ff6ad5"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd6e6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#F2C454"/><stop offset="1" stop-color="#8a5f17"/></linearGradient>
+<radialGradient id="spec" gradientUnits="userSpaceOnUse" cx="110" cy="110" r="110"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="bk2" gradientUnits="userSpaceOnUse" x1="150" y1="170" x2="240" y2="80"><stop offset="0" stop-color="#9aa3b5"/><stop offset=".35" stop-color="#F9F9F9"/><stop offset="1" stop-color="#c7cddb"/></linearGradient>
+<clipPath id="inC"><polygon id="pIn"/></clipPath><clipPath id="outC"><polygon id="pOut"/></clipPath>
+<filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".7"/></filter>
+<filter id="fs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="-6" dy="8" stdDeviation="6" flood-color="#000" flood-opacity=".55"/></filter>
+<symbol id="wing" viewBox="0 0 300 340" overflow="visible">
+<path d="M150 232 C118 205,82 178,76 140 C71 108,92 92,112 96 C128 99,140 110,150 126" fill="none" stroke="url(#silver)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M146 214 C122 194,96 172,92 144 M140 196 C122 180,106 164,104 146 M134 176 C122 166,114 156,114 146" fill="none" stroke="url(#silver)" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="none" stroke="url(#silver)" stroke-width="2" stroke-linecap="round">
+<path d="M80 118 q-6 10 4 14"/><path d="M78 134 q-5 11 6 14"/><path d="M82 151 q-3 11 8 13"/><path d="M90 167 q-1 11 10 11"/><path d="M101 182 q1 10 11 9"/><path d="M113 196 q3 9 12 7"/>
+<path d="M92 104 q-4 10 6 13"/><path d="M106 99 q-3 10 7 12"/><path d="M121 104 q-1 9 8 10"/><path d="M96 124 q-4 9 5 12"/><path d="M96 141 q-2 10 7 11"/><path d="M104 157 q0 9 9 9"/></g></symbol>
+</defs>
+<g id="sticker" filter="url(#ds)">
+<g clip-path="url(#inC)">
+<circle cx="150" cy="170" r="128" fill="#fff"/>
+<circle cx="150" cy="170" r="120" fill="#03115A"/>
+<circle cx="150" cy="170" r="120" fill="url(#holo)" opacity=".5" style="mix-blend-mode:screen"/>
+<circle cx="150" cy="170" r="120" fill="none" stroke="url(#holo)" stroke-width="2" opacity=".9"/>
+<g>
+<use href="#wing"/><use href="#wing" transform="translate(300 0) scale(-1 1)"/>
+<rect x="147" y="104" width="6" height="128" fill="url(#silver)"/><path d="M147 232 L150 246 L153 232Z" fill="url(#silver)"/>
+<rect x="134" y="98" width="32" height="6" rx="3" fill="url(#goldg)"/><rect x="147" y="84" width="6" height="15" rx="2" fill="url(#goldg)"/><circle cx="150" cy="81" r="5" fill="url(#goldg)"/>
+<text x="150" y="268" text-anchor="middle" font-family="Anton" font-size="17" fill="url(#silver)" letter-spacing="1">SÃO MIGUEL ARCANJO</text>
+<text x="150" y="282" text-anchor="middle" font-family="Inter" font-weight="500" font-size="6.5" fill="url(#silver)" letter-spacing="1.4">GRUPO DE ORAÇÃO UNIVERSITÁRIO</text></g>
+<circle cx="150" cy="170" r="128" fill="url(#holo)" opacity=".18" style="mix-blend-mode:color-dodge"/>
+<circle cx="150" cy="170" r="128" fill="url(#spec)" style="mix-blend-mode:overlay"/>
+</g></g>
+<g id="flap" filter="url(#fs)"><g id="flapT"><circle cx="150" cy="170" r="128" fill="url(#bk2)" clip-path="url(#outC)"/></g></g>
+<circle id="grip" r="22" fill="transparent" style="cursor:grab"/>
+</svg>
+<div id="hint" style="position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:Caveat,cursive;font-size:22px;color:#F9F9F9">puxa o cantinho pra descolar</div>
+</div>
+<script>
+const sp=document.getElementById('spray'),g=sp.getContext('2d');
+for(let i=0;i<2600;i++){const a=Math.random()*6.28,d=Math.pow(Math.random(),.6)*300,x=340+Math.cos(a)*d*1.05,y=400+Math.sin(a)*d*.95;g.fillStyle='rgba(249,249,249,'+(Math.random()*.7*(1-d/320))+')';g.beginPath();g.arc(x,y,Math.random()*2.2,0,6.28);g.fill();}
+for(let i=0;i<7;i++){const x=200+i*45+Math.random()*20,h=60+Math.random()*130;g.strokeStyle='rgba(249,249,249,.75)';g.lineWidth=3+Math.random()*4;g.lineCap='round';g.beginPath();g.moveTo(x,560);g.lineTo(x,560+h);g.stroke();g.beginPath();g.arc(x,560+h,g.lineWidth*.9,0,6.28);g.fillStyle='rgba(249,249,249,.8)';g.fill();}
+const C=[150,170],R=128,u=[.7071,-.7071],v=[.7071,.7071],L=1000;let t=88;
+const $=id=>document.getElementById(id),sv=$('sv');
+function pts(a){return a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');}
+function draw(){const b=[C[0]+t*u[0],C[1]+t*u[1]];
+const P=(s,w)=>[b[0]+s*v[0]+w*u[0],b[1]+s*v[1]+w*u[1]];
+$('pIn').setAttribute('points',pts([P(L,0),P(-L,0),P(-L,-L),P(L,-L)]));
+$('pOut').setAttribute('points',pts([P(L,0),P(-L,0),P(-L,L),P(L,L)]));
+const k=2*((C[0]-C[1])*.7071+t);$('flapT').setAttribute('transform','matrix(0,1,1,0,'+(k*u[0]).toFixed(1)+','+(k*u[1]).toFixed(1)+')');
+const tip=[C[0]+(2*t-R)*u[0],C[1]+(2*t-R)*u[1]];$('grip').setAttribute('cx',tip[0]);$('grip').setAttribute('cy',tip[1]);
+$('bk2').setAttribute('x1',b[0]);$('bk2').setAttribute('y1',b[1]);$('bk2').setAttribute('x2',tip[0]);$('bk2').setAttribute('y2',tip[1]);
+$('flap').style.display=t>=R-1?'none':'';}
+draw();
+function toSvg(e){const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*300,(e.clientY-r.top)/r.height*340];}
+const card=$('card');let peeling=false,detached=false;
+card.addEventListener('pointermove',e=>{const p=toSvg(e);const ang=Math.atan2(p[1]-170,p[0]-150);
+const H=$('holo');H.setAttribute('x1',150+Math.cos(ang)*140);H.setAttribute('y1',170+Math.sin(ang)*140);H.setAttribute('x2',150-Math.cos(ang)*140);H.setAttribute('y2',170-Math.sin(ang)*140);
+$('spec').setAttribute('cx',p[0]);$('spec').setAttribute('cy',p[1]);
+if(!peeling){const rx=(p[1]-170)/170*-10,ry=(p[0]-150)/150*10;sv.style.transform='perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg)'+(detached?' translateY(-14px) scale(1.04)':'');}
+if(peeling){const q=(p[0]-C[0])*u[0]+(p[1]-C[1])*u[1];t=Math.max(-R+4,Math.min(R,(q+R)/2));draw();
+if(t<-R+20&&!detached){detached=true;peeling=false;t=-R+4;draw();$('flap').style.display='none';$('pIn').setAttribute('points','-999,-999 999,-999 999,999 -999,999');sv.style.transform='translateY(-14px) scale(1.04)';$('hint').textContent='descolou! toca pra colar';}}});
+card.addEventListener('pointerleave',()=>{if(!peeling)sv.style.transform=detached?'translateY(-14px) scale(1.04)':'';});
+$('grip').addEventListener('pointerdown',e=>{if(detached)return;peeling=true;card.setPointerCapture(e.pointerId);e.stopPropagation();});
+card.addEventListener('pointerup',()=>{if(peeling){peeling=false;if(t>R-12){t=R;draw();}}});
+sv.addEventListener('click',()=>{if(peeling)return;if(!detached&&t>=R-1)return;
+const from=t,target=R,t0=performance.now();detached=false;sv.style.transition='transform .25s';sv.style.transform='scale(.97)';
+(function f(){const k=Math.min(1,(performance.now()-t0)/450);t=from+(target-from)*(1-Math.pow(1-k,3));draw();if(k<1)requestAnimationFrame(f);else{sv.style.transform='';setTimeout(()=>sv.style.transition='transform .2s ease-out',260);$('hint').textContent='colada! mexe pra ver o brilho';}})();});
+</script>
+</body>
+</html>
