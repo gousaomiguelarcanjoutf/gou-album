@@ -348,7 +348,8 @@ const FC={n:'#C48A3A',d:'#08133A',p:'#08133A'};
 const GEO={v:{f:[10.2,8.71,79.6,79],bw:1.2,rd:1.6,b:[50.8,6.3,22,7.4],bh:.04,s:[50,93.1,41],sh:.04},
            h:{f:[7.29,10,85.43,70.8],bw:.86,rd:1.15,b:[50,6.4,16,10],bh:.055,s:[51.4,90.6,41.8],sh:.055}};
 const pad2=n=>String(n).padStart(2,'0');
-function figHTML(f,W,H){const g=GEO[f.ori],c=f.crop||{x:0,y:0,z:1},nm=f.name||'',av=W*g.s[2]/100,fs=Math.min(H*g.sh,av/(Math.max(5,nm.length)*.46)),bw=Math.max(1,W*g.bw/100),fc=FC[f.tipo];
+function figHTML(f,W,H){if(W<150){const k=Math.ceil(300/W);return '<div style="width:'+W+'px;height:'+H+'px;position:relative;flex:none"><div style="position:absolute;left:0;top:0;transform:scale('+(1/k)+');transform-origin:0 0">'+figCore(f,W*k,H*k)+'</div></div>';}return figCore(f,W,H);}
+function figCore(f,W,H){const g=GEO[f.ori],c=f.crop||{x:0,y:0,z:1},nm=f.name||'',av=W*g.s[2]/100,fs=Math.min(H*g.sh,av/(Math.max(5,nm.length)*.46)),bw=Math.max(1,W*g.bw/100),fc=FC[f.tipo];
 return '<div class="fig'+(f.tipo!=='n'?' shine':'')+'" style="width:'+W+'px;height:'+H+'px;background:url(\''+mURL(f.tipo,f.ori)+'\') center/100% 100% no-repeat,'+FB[f.tipo]+'">'+
 '<div class="fph" style="left:'+g.f[0]+'%;top:'+g.f[1]+'%;width:'+g.f[2]+'%;height:'+g.f[3]+'%;border-width:'+bw+'px;border-color:'+fc+';border-radius:'+(W*g.rd/100)+'px">'+(f.photo?'<img src="'+f.photo+'" alt="" draggable="false" style="transform:translate('+c.x+'%,'+c.y+'%) scale('+c.z+')">':'<span style="font-size:'+(H*.12)+'px">'+esc(f.sigla||'')+'</span>')+'</div>'+
 '<div class="fbd" style="left:'+g.b[0]+'%;top:'+g.b[1]+'%;width:'+g.b[2]+'%;height:'+g.b[3]+'%;border-width:'+Math.max(1,bw*.75)+'px;border-color:'+fc+';font-size:'+(H*g.bh)+'px">Nº '+pad2(f.num)+'</div>'+
@@ -363,7 +364,7 @@ const D=[
 {t:"[tema a definir]",n:"",p:[[[25,"","","n",0],[26,"","","n",0],[27,"","","n",0]],[[28,"","","n",0],[29,"","","n",0],[30,"","","n",0]]]},
 {t:"[tema a definir]",n:"",p:[[[31,"","","n",0],[32,"","","n",0],[33,"","","n",0]],[[34,"","","n",0],[35,"","","n",0],[36,"","","n",0]]]}];
 const N=D.length,MAX=N+2;
-const LL=[[10,46,70,50,-2],[88,42,50,70,3],[40,122,50,70,2]],LR=[[14,24,50,70,-2],[72,36,70,50,3],[30,124,70,50,-1]],SH='<div class="sh"></div>';
+const LL=[[10,46,70,50,0],[88,42,50,70,0],[40,122,50,70,0]],LR=[[14,24,50,70,0],[72,36,70,50,0],[30,124,70,50,0]],SH='<div class="sh"></div>';
 const LAYS=D.map(()=>[LL.map(a=>a.slice()),LR.map(a=>a.slice())]);
 const lyt=h=>LAYS[h.j][h.sd][h.k];
 const shp=h=>{const l=lyt(h);return l[2]>l[3]?'h':'v';};
