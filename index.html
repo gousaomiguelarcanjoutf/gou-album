@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GOU São Miguel Arcanjo · Álbum de figurinhas · v3</title>
-<link rel="icon" href="img/logos/azul.png">
-<link rel="apple-touch-icon" href="img/logos/azul.png">
+<title>GOU São Miguel Arcanjo · Álbum de figurinhas · v3.1</title>
+<link rel="icon" href="img/logos/azul%20sem%20nome.png">
+<link rel="apple-touch-icon" href="img/logos/azul%20sem%20nome.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Chau+Philomene+One&family=Courier+Prime&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
@@ -41,9 +41,9 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 .au::after,.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent calc(var(--x,30%) - 22%),rgba(255,255,255,.6) var(--x,30%),transparent calc(var(--x,30%) + 22%));mix-blend-mode:overlay;pointer-events:none;z-index:3}
 /* figurinha gerada pelo app a partir do molde */
 .fig{position:relative;border-radius:5px;overflow:hidden;flex:none;box-shadow:0 2px 3px rgba(9,20,46,.3),0 8px 16px rgba(9,20,46,.35)}
-.fph{position:absolute;overflow:hidden;background:linear-gradient(160deg,#253690,#03115A);display:flex;align-items:center;justify-content:center;font-family:Anton;color:rgba(249,249,249,.35)}
+.fph{position:absolute;overflow:hidden;box-sizing:border-box;border-style:solid;background:linear-gradient(160deg,#253690,#03115A);display:flex;align-items:center;justify-content:center;font-family:Anton;color:rgba(249,249,249,.35)}
 .fph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.fnum{position:absolute;transform:translate(-50%,-50%);font-family:Anton;color:#03115A;white-space:nowrap;line-height:1}
+.fbd{position:absolute;transform:translate(-50%,-50%);background:#FBFAF6;border-style:solid;border-radius:999px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Anton;color:#03115A;line-height:1;white-space:nowrap;z-index:2}
 .fnm{position:absolute;transform:translate(-50%,-50%);font-family:Anton;color:#03115A;text-align:center;white-space:nowrap;overflow:hidden;line-height:1.15}
 .em{border:1px dashed rgba(3,17,90,.35);color:rgba(3,17,90,.55)}
 .tag{position:absolute;top:-9px;right:-8px;font:500 11px Inter;padding:2px 7px;border-radius:10px;z-index:4}
@@ -75,7 +75,7 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 .s.tgt{animation:glow 1s infinite}
 /* folha de rosto */
 .embw{position:absolute;left:50%;top:36px;width:124px;height:124px;margin-left:-62px;filter:drop-shadow(1px 1px 0 rgba(255,255,255,.85)) drop-shadow(-1px -1px 0 rgba(9,20,46,.28))}
-.embm{width:100%;height:100%;background:#E3D9BC;-webkit-mask:url(img/logos/azul.png) center/contain no-repeat;mask:url(img/logos/azul.png) center/contain no-repeat}
+.embm{width:100%;height:100%;background:#E3D9BC;-webkit-mask:url("img/logos/azul%20sem%20nome.png") center/contain no-repeat;mask:url("img/logos/azul%20sem%20nome.png") center/contain no-repeat}
 .embt{position:absolute;left:0;right:0;font-family:'Chau Philomene One',sans-serif;text-transform:uppercase;text-align:center;color:#ECE4CB;text-shadow:-1px -1px 0 rgba(9,20,46,.22),1px 1px 0 rgba(255,255,255,.8)}
 .tg2{position:absolute;left:30px;right:30px;top:200px;background:#F9F9F9;padding:14px 16px 12px;transform:rotate(-2deg);box-shadow:0 1px 2px rgba(9,20,46,.2),0 6px 12px rgba(9,20,46,.15)}
 .tp2{position:absolute;width:58px;height:18px;background:rgba(236,228,203,.85);transform:rotate(-24deg)}
@@ -154,7 +154,7 @@ textarea.fld{height:64px;padding:10px 12px;resize:none}
 
 <div class="scr" id="s-login" style="z-index:60;background:inherit">
 <div id="lgCard" style="margin:40px auto 0;width:150px;height:200px;position:relative;animation:drop .9s cubic-bezier(.3,1.2,.5,1)">
-<div class="st au" style="inset:0;width:100%;height:100%"><img src="img/logos/azul.png" alt="" style="width:50px;height:50px;object-fit:contain;margin-bottom:6px" onerror="this.style.display='none'"><span class="an" style="font-size:26px;line-height:.95">São<br>Miguel</span><span class="cv" style="font-size:18px">arcanjo</span><span style="position:absolute;bottom:10px;font-size:11px">GOU · UTFPR-CP</span></div></div>
+<div class="st au" style="inset:0;width:100%;height:100%"><img src="img/logos/azul%20sem%20nome.png" alt="" style="width:58px;height:58px;object-fit:contain;margin:-6px 0 6px" onerror="this.style.display='none'"><span class="an" style="font-size:26px;line-height:.95">São<br>Miguel</span><span class="cv" style="font-size:18px">arcanjo</span><span style="position:absolute;bottom:10px;font-size:11px">GOU · UTFPR-CP</span></div></div>
 <div id="lgName" style="margin-top:28px"><div style="font-size:12px;margin-bottom:6px;color:#ECE4CB">Seu nome no grupo</div>
 <input id="nm" placeholder="Maria" style="width:100%;box-sizing:border-box;height:46px;border-radius:23px;border:1px solid rgba(249,249,249,.35);background:rgba(249,249,249,.08);color:#F9F9F9;padding:0 18px;font:400 15px Inter;outline:none">
 <div id="nmErr" style="font-size:13px;color:#ff9a92;height:18px;margin-top:6px"></div><button class="bt gold" id="nmGo" style="margin-top:6px">Continuar</button></div>
@@ -282,7 +282,7 @@ textarea.fld{height:64px;padding:10px 12px;resize:none}
 <canvas id="fx" width="680" height="1360"></canvas>
 </div>
 <script>
-// VERSÃO 3 (protótipo). Dados de exemplo. No app real, tudo vem do Supabase.
+// VERSÃO 3.1 (protótipo). Dados de exemplo. No app real, tudo vem do Supabase.
 // O PIN do núcleo aqui (0000) é de mentira. O PIN real fica só no Supabase.
 const $=id=>document.getElementById(id),ph=$('ph');
 let packs=1,have=0,cur='login',user='',prevTab='album';
@@ -337,19 +337,21 @@ $('nm').oninput=()=>$('nmErr').textContent='';
 keypad($('keys'),$('lgPin').querySelector('.dots'),()=>{login();return true;});
 function login(){sfx('gold');$('lgCard').style.transition='transform .6s cubic-bezier(.5,0,.3,1)';$('lgCard').style.transform='translateY(-500px) rotate(20deg)';burstAt($('lgCard'),40,1);
 setTimeout(()=>{$('s-login').classList.add('hid');$('hi').textContent='Oi, '+user;$('tab').style.transform='';const h=$('s-home');h.classList.remove('hid');h.classList.add('go');cur='home';drawHand(true);},500);}
-// ===== Moldes e logo =====
-// Nomes dos arquivos exatamente como estão no GitHub.
+// ===== Logos e moldes (nomes exatamente como estão no GitHub) =====
+const LOGO_B='img/logos/branco%20sem%20nome.png',LOGO_A='img/logos/azul%20sem%20nome.png';
 const MOLDE={n:{v:'Normal — vertical.png',h:'Normal — horizontal.png'},d:{v:'Dourada — vertical.png',h:'Dourada — horizontal.png'},p:{v:'Prata — vertical.png',h:'Prata— horizontal.png'}};
 const mURL=(t,o)=>'img/molde/'+encodeURIComponent(MOLDE[t][o]);
-// Cor de reserva, caso o molde não carregue
 const FB={n:'linear-gradient(160deg,#253690,#03115A)',d:'linear-gradient(135deg,#b8862b,#F2C454 35%,#c99a3a 55%,#fff1b8 75%,#a87a22)',p:'linear-gradient(135deg,#8e97ad,#F9F9F9 35%,#a9b1c4 55%,#fff 75%,#7f88a0)'};
-// Onde ficam foto (p), número (b) e nome (s) em cada molde, em % do tamanho
-const GEO={v:{p:[11.4,9.57,77.2,77.29],b:[50.8,6.5],bh:.044,s:[50,92.6,41],sh:.042},h:{p:[8.14,11.2,83.72,68.4],b:[50,6.6],bh:.058,s:[50.5,90,41.8],sh:.058}};
+// Cor da moldura da foto e do selo: normal = dourado, especiais = azul
+const FC={n:'#C48A3A',d:'#08133A',p:'#08133A'};
+// Posições em % do molde: moldura da foto (f), selo do número (b), faixa do nome (s)
+const GEO={v:{f:[10.2,8.71,79.6,79],bw:1.2,rd:1.6,b:[50.8,6.5,20.7,5.86],bh:.042,s:[50,92.6,41],sh:.042},
+           h:{f:[7.29,10,85.43,70.8],bw:.86,rd:1.15,b:[50,6.6,14.9,8.2],bh:.058,s:[51.4,90,41.8],sh:.058}};
 const pad2=n=>String(n).padStart(2,'0');
-function figHTML(f,W,H){const g=GEO[f.ori],c=f.crop||{x:0,y:0,z:1},nm=f.name||'',av=W*g.s[2]/100,fs=Math.min(H*g.sh,av/(Math.max(5,nm.length)*.46));
+function figHTML(f,W,H){const g=GEO[f.ori],c=f.crop||{x:0,y:0,z:1},nm=f.name||'',av=W*g.s[2]/100,fs=Math.min(H*g.sh,av/(Math.max(5,nm.length)*.46)),bw=Math.max(1,W*g.bw/100),fc=FC[f.tipo];
 return '<div class="fig'+(f.tipo!=='n'?' shine':'')+'" style="width:'+W+'px;height:'+H+'px;background:url(\''+mURL(f.tipo,f.ori)+'\') center/100% 100% no-repeat,'+FB[f.tipo]+'">'+
-'<div class="fph" style="left:'+g.p[0]+'%;top:'+g.p[1]+'%;width:'+g.p[2]+'%;height:'+g.p[3]+'%">'+(f.photo?'<img src="'+f.photo+'" alt="" draggable="false" style="transform:translate('+c.x+'%,'+c.y+'%) scale('+c.z+')">':'<span style="font-size:'+(H*.12)+'px">'+esc(f.sigla||'')+'</span>')+'</div>'+
-'<div class="fnum" style="left:'+g.b[0]+'%;top:'+g.b[1]+'%;font-size:'+(H*g.bh)+'px">Nº '+pad2(f.num)+'</div>'+
+'<div class="fph" style="left:'+g.f[0]+'%;top:'+g.f[1]+'%;width:'+g.f[2]+'%;height:'+g.f[3]+'%;border-width:'+bw+'px;border-color:'+fc+';border-radius:'+(W*g.rd/100)+'px">'+(f.photo?'<img src="'+f.photo+'" alt="" draggable="false" style="transform:translate('+c.x+'%,'+c.y+'%) scale('+c.z+')">':'<span style="font-size:'+(H*.12)+'px">'+esc(f.sigla||'')+'</span>')+'</div>'+
+'<div class="fbd" style="left:'+g.b[0]+'%;top:'+g.b[1]+'%;width:'+g.b[2]+'%;height:'+g.b[3]+'%;border-width:'+Math.max(1,bw*.75)+'px;border-color:'+fc+';font-size:'+(H*g.bh)+'px">Nº '+pad2(f.num)+'</div>'+
 '<div class="fnm" style="left:'+g.s[0]+'%;top:'+g.s[1]+'%;width:'+g.s[2]+'%;font-size:'+fs+'px">'+esc(nm)+'</div></div>';}
 // ===== Álbum 2026/2 =====
 // Cada espaço: [número, nome, sigla, tipo (n/d/p), colada?, foto, enquadramento]
@@ -419,7 +421,7 @@ function folhaRosto(){return '<div style="position:absolute;left:0;top:0;width:2
 '<div class="stamp"><div class="cp" style="font-size:8px;letter-spacing:1px">GOU</div><div class="an" style="font-size:20px;line-height:1;margin:2px 0">2026/2</div><div class="cp" style="font-size:7px;letter-spacing:.5px">UTFPR-CP</div></div>'+
 '<div class="cp" style="position:absolute;left:30px;bottom:34px;font-size:9px;color:#253690;line-height:1.5">toda '+DOW[mt.day].toLowerCase()+'<br>'+hhmm(mt.time)+'</div></div>';}
 function page(i){const P='<div class="paper" style="position:absolute;inset:0">',n=nextMt(),last=2*MAX-1;
-if(i===0)return '<div class="fab" style="position:absolute;inset:0"><div style="position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(9,20,46,.5),rgba(249,249,249,.05) 70%,rgba(9,20,46,.2))"></div><div style="position:absolute;inset:7px 7px 7px 14px;border:.7px dashed rgba(242,196,84,.5);border-radius:4px"></div><div style="position:absolute;left:9px;right:0;top:24px;text-align:center"><div class="foil" style="font-size:6px;letter-spacing:2px;font-weight:500">ÁLBUM DE FIGURINHAS</div><img src="img/logos/branco.png" alt="" style="width:36px;height:36px;object-fit:contain;display:block;margin:10px auto 0;opacity:.9" onerror="this.style.display=\'none\'"><div class="ch" style="font-size:24px;margin-top:8px;line-height:.95;color:#253690;text-shadow:0 -.6px 0 rgba(9,20,46,.7),0 .6px 0 rgba(249,249,249,.14)">São<br>Miguel<br>Arcanjo</div><div style="width:30px;height:.8px;background:#F2C454;margin:10px auto"></div><div style="font-size:5.5px;color:#253690">Grupo de Oração Universitário</div></div><div class="foil an" style="position:absolute;bottom:16px;left:9px;right:0;text-align:center;font-size:10px">GOU · 2026/2</div></div>'+SH;
+if(i===0)return '<div class="fab" style="position:absolute;inset:0"><div style="position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(9,20,46,.5),rgba(249,249,249,.05) 70%,rgba(9,20,46,.2))"></div><div style="position:absolute;inset:7px 7px 7px 14px;border:.7px dashed rgba(242,196,84,.5);border-radius:4px"></div><div style="position:absolute;left:9px;right:0;top:22px;text-align:center"><div class="foil" style="font-size:6px;letter-spacing:2px;font-weight:500">ÁLBUM DE FIGURINHAS</div><img src="'+LOGO_B+'" alt="" style="width:40px;height:40px;object-fit:contain;display:block;margin:10px auto 0;opacity:.92" onerror="this.style.display=\'none\'"><div class="ch" style="font-size:24px;margin-top:8px;line-height:.95;color:#253690;text-shadow:0 -.6px 0 rgba(9,20,46,.7),0 .6px 0 rgba(249,249,249,.14)">São<br>Miguel<br>Arcanjo</div><div style="width:30px;height:.8px;background:#F2C454;margin:10px auto"></div><div style="font-size:5.5px;color:#253690">Grupo de Oração Universitário</div></div><div class="foil an" style="position:absolute;bottom:16px;left:9px;right:0;text-align:center;font-size:10px">GOU · 2026/2</div></div>'+SH;
 if(i===1)return '<div class="ep"></div>'+SH;
 if(i===2)return P+folhaRosto()+'</div>'+SH;
 if(i===last)return '<div class="fab" style="position:absolute;inset:0"><div style="position:absolute;inset:7px 14px 7px 7px;border:.7px dashed rgba(242,196,84,.45);border-radius:4px"></div><div style="position:absolute;left:0;right:0;top:80px;text-align:center"><div class="cv" style="font-size:16px;color:#F2C454">até '+n.when.split(',')[0].toLowerCase()+'!</div><div class="an" style="font-size:13px;margin-top:6px;color:#253690">'+hhmm(n.time)+' · '+esc(n.place)+'</div></div></div>'+SH;
@@ -454,6 +456,7 @@ if(list.length){const lab=document.createElement('div');lab.className='cv';lab.s
 // ===== Colar =====
 const U=[.7071,-.7071],V=[.7071,.7071],LL2=900;let SWX=110,SWY=455,W=120,H=160,C=[60,80],R=140*.7071,pt=R-14,pst='',ph_=null,tgt=null,prog=0,sx0=null,drag=null,lastPt=0,lastPr=0;
 const sw=$('sw'),face=$('face'),flap=$('flap'),grip=$('grip'),ssh=$('ssh');
+const LIFT='<div id="lift" style="position:absolute;inset:0;pointer-events:none"></div><div id="shn" style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-130%)"></div>';
 function pts(a){return a.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',');}
 function drawPeel(){const b=[C[0]+pt*U[0],C[1]+pt*U[1]],P=(q,w)=>[b[0]+q*V[0]+w*U[0],b[1]+q*V[1]+w*U[1]];
 face.style.clipPath='polygon('+pts([P(LL2,0),P(-LL2,0),P(-LL2,-LL2),P(LL2,-LL2)])+')';flap.style.clipPath='polygon('+pts([P(LL2,0),P(-LL2,0),P(-LL2,LL2),P(LL2,LL2)])+')';
@@ -461,7 +464,7 @@ const k=2*((C[0]-C[1])*.7071+pt);flap.style.transform='matrix(0,1,1,0,'+(k*U[0])
 const tip=[C[0]+(2*pt-R)*U[0],C[1]+(2*pt-R)*U[1]];grip.style.left=tip[0]+'px';grip.style.top=tip[1]+'px';flap.style.display=pt>=R-.5?'none':'';}
 function openPeel(h){if(pasting||busy)return;pasting=true;ph_=h;pst='peel';[W,H]=dim(h,'peel');C=[W/2,H/2];R=(W/2+H/2)*.7071;SWX=170-W/2;SWY=shp(h)==='v'?430:455;pt=R-14;sfx('slide');
 const sh2=$('sheet');sh2.style.left=(SWX-15)+'px';sh2.style.top=(SWY-15)+'px';sh2.style.width=(W+30)+'px';sh2.style.height=(H+70)+'px';sh2.innerHTML=verso(num(h),h.n);flap.style.width=W+'px';flap.style.height=H+'px';
-face.innerHTML=figHTML(fdata(h),W,H)+'<div id="lift" style="position:absolute;inset:0;pointer-events:none"></div><div id="shn" style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-130%)"></div>';
+face.innerHTML=figHTML(fdata(h),W,H)+LIFT;
 tgt=book.querySelector('.s[data-id="'+h.j+'-'+h.sd+'-'+h.k+'"]');if(tgt)tgt.classList.add('tgt');
 sw.style.transition='none';sw.style.width=W+'px';sw.style.height=H+'px';sw.style.left=SWX+'px';sw.style.top=SWY+'px';ssh.style.opacity=0;ssh.style.clipPath='';
 sh2.style.transition='none';sh2.style.transform='translateY(260px)';sh2.style.opacity=1;flap.style.display='';grip.style.display='';
@@ -482,13 +485,14 @@ sw.addEventListener('pointermove',e=>{const [x,y]=loc(e);if(pst==='hand'&&drag&&
 if(pst==='lifted'&&sx0!==null){const l=parseFloat(sw.style.left),w=parseFloat(sw.style.width);prog=Math.max(prog,Math.min(1,(x-l)/w));if(prog-lastPr>.2){sfx('peel');lastPr=prog;}paintLift();}});
 sw.addEventListener('pointerup',()=>{if(pst==='hand'){const l=parseFloat(sw.style.left),tp=parseFloat(sw.style.top),[cx0,cy0]=tgtCenter();
 if(Math.hypot(l+W/2-cx0,tp+H/2-cy0)<80){pst='lifted';prog=0;sfx('slide');const sc=zoom?2.05:1,w=parseFloat(tgt.style.width)*sc,hh=parseFloat(tgt.style.height)*sc,r=tgt.style.getPropertyValue('--r');
+// redesenha a figurinha no tamanho exato do espaço (assim ela já fica certa ao pousar)
+face.innerHTML=figHTML(fdata(ph_),w,hh)+LIFT;
 sw.style.transition='all .35s cubic-bezier(.3,1.3,.5,1)';sw.style.left=(cx0-w/2)+'px';sw.style.top=(cy0-hh/2)+'px';sw.style.width=w+'px';sw.style.height=hh+'px';sw.dataset.r=r;sw.style.transform='rotate('+r+') scale(1.03)';
-const fg=face.querySelector('.fig');if(fg){fg.style.transition='all .35s';fg.style.transform='scale('+(w/W)+','+(hh/H)+')';fg.style.transformOrigin='0 0';}
 ssh.style.transition='all .35s';ssh.style.left=(cx0-w/2+5)+'px';ssh.style.top=(cy0-hh/2+9)+'px';ssh.style.width=w+'px';ssh.style.height=hh+'px';tgt.classList.remove('tgt');paintLift();$('plHint').textContent='agora desliza o dedo uma vez por cima';}
 else{sw.style.transform='scale(1.04) rotate(-3deg)';if(Math.hypot(l+W/2-cx0,tp+H/2-cy0)<160){sfx('no');toast('Quase. Esse não é o lugar dela');}}}
 else if(pst==='lifted'){sx0=null;if(prog>.85)stick();else{prog=0;paintLift();$('plHint').textContent='desliza de uma ponta à outra, sem parar';}}});
 function paintLift(){const p=Math.round(prog*100),lf=$('lift');if(lf)lf.style.background='linear-gradient(90deg,transparent '+p+'%,rgba(249,249,249,.12) '+(p+2)+'%,rgba(9,20,46,.16) '+Math.min(100,p+30)+'%,rgba(249,249,249,.06))';ssh.style.clipPath='inset(0 0 0 '+p+'%)';ssh.style.opacity=1-prog*.6;sw.style.transform='rotate('+sw.dataset.r+') scale('+(1.03-prog*.03)+')';}
-function stick(){pst='done';const h=ph_,g=isGold(h),sl=slot(h);ssh.style.opacity=0;const lf=$('lift');if(lf)lf.style.background='';sw.style.transform='rotate('+sw.dataset.r+') scale(.985)';sfx('stick');if(g)setTimeout(()=>sfx('gold'),120);
+function stick(){pst='done';const h=ph_,g=isGold(h),sl=slot(h);ssh.style.opacity=0;const lf=$('lift');if(lf)lf.style.background='';sw.style.transform='rotate('+sw.dataset.r+') scale(1)';sfx('stick');if(g)setTimeout(()=>sfx('gold'),120);
 const sh=$('shn');if(sh){sh.style.transition='transform .7s ease';sh.style.transform='translateX(130%)';}
 sl[1]=h.n;sl[2]=h.c;sl[4]=1;have++;hand.splice(hand.indexOf(h),1);counts();burstAt(sw,g?70:34,g);toast(g?'Dourada colada!':h.n+' colada');if(navigator.vibrate)navigator.vibrate(25);
 setTimeout(()=>{still();pasting=false;$('pl').style.display='none';aui();tray();},700);}
@@ -513,8 +517,8 @@ const SB=[
  {nome:'2027/1',sub:'em breve',st:'breve',mat:'gst',W:140,H:200,D:30}];
 const SH_ATUAL=2,SGAP=12,SBASE=270,SCW=340;let shSel=SH_ATUAL,shHov=-1,shFrozen=null,shDown=false;
 function shCover(b){
- if(b.mat==='cloth')return '<div style="position:absolute;inset:8px 8px 8px 14px;border:1px dashed rgba(242,196,84,.55);border-radius:4px"></div><div style="position:absolute;left:10px;right:4px;top:22px;text-align:center"><div class="foil" style="font-size:8px;letter-spacing:2px;font-weight:500">ÁLBUM DE FIGURINHAS</div><img src="img/logos/branco.png" alt="" style="width:54px;height:54px;object-fit:contain;display:block;margin:12px auto 0;opacity:.92" onerror="this.style.display=\'none\'"><div class="ch" style="font-size:22px;line-height:.95;margin-top:10px;color:#253690;text-shadow:0 -1px 0 rgba(9,20,46,.7),0 1px 0 rgba(249,249,249,.14)">São Miguel<br>Arcanjo</div></div><div class="foil an" style="position:absolute;bottom:16px;left:10px;right:4px;text-align:center;font-size:12px">GOU · 2026/2</div>';
- if(b.mat==='linen')return '<div style="position:absolute;left:0;right:0;top:16px;height:4px;background:#253690"></div><div style="position:absolute;left:0;right:0;bottom:16px;height:4px;background:#253690"></div><div style="position:absolute;left:8px;right:4px;top:46px;text-align:center;color:#253690"><img src="img/logos/azul.png" alt="" style="width:46px;height:46px;object-fit:contain;display:block;margin:0 auto" onerror="this.style.display=\'none\'"><div class="ch" style="font-size:20px;line-height:1;margin-top:12px">Exemplo<br>anterior</div><div style="font-size:9px;margin-top:6px;opacity:.7">exemplo de estilo</div></div>';
+ if(b.mat==='cloth')return '<div style="position:absolute;inset:8px 8px 8px 14px;border:1px dashed rgba(242,196,84,.55);border-radius:4px"></div><div style="position:absolute;left:10px;right:4px;top:20px;text-align:center"><div class="foil" style="font-size:8px;letter-spacing:2px;font-weight:500">ÁLBUM DE FIGURINHAS</div><img src="'+LOGO_B+'" alt="" style="width:56px;height:56px;object-fit:contain;display:block;margin:12px auto 0;opacity:.92" onerror="this.style.display=\'none\'"><div class="ch" style="font-size:22px;line-height:.95;margin-top:10px;color:#253690;text-shadow:0 -1px 0 rgba(9,20,46,.7),0 1px 0 rgba(249,249,249,.14)">São Miguel<br>Arcanjo</div></div><div class="foil an" style="position:absolute;bottom:16px;left:10px;right:4px;text-align:center;font-size:12px">GOU · 2026/2</div>';
+ if(b.mat==='linen')return '<div style="position:absolute;left:0;right:0;top:16px;height:4px;background:#253690"></div><div style="position:absolute;left:0;right:0;bottom:16px;height:4px;background:#253690"></div><div style="position:absolute;left:8px;right:4px;top:46px;text-align:center;color:#253690"><img src="'+LOGO_A+'" alt="" style="width:46px;height:46px;object-fit:contain;display:block;margin:0 auto" onerror="this.style.display=\'none\'"><div class="ch" style="font-size:20px;line-height:1;margin-top:12px">Exemplo<br>anterior</div><div style="font-size:9px;margin-top:6px;opacity:.7">exemplo de estilo</div></div>';
  if(b.mat==='posca')return '<div style="position:absolute;left:12px;right:10px;top:26px;bottom:26px;border:1.5px solid #ECE4CB"></div><div style="position:absolute;left:10px;right:6px;top:62px;text-align:center;color:#ECE4CB"><div class="an" style="font-size:26px">Outro</div><div class="cv" style="font-size:20px;color:#F2C454;transform:rotate(-4deg)">exemplo</div><div style="font-size:9px;margin-top:8px;opacity:.75">exemplo de estilo</div></div>';
  return '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ECE4CB;font-size:11px;letter-spacing:1px"><span class="an" style="font-size:22px;letter-spacing:0">2027/1</span><span style="margin-top:6px">EM BREVE</span></div>';}
 function shSpine(b){
