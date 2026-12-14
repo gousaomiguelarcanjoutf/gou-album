@@ -827,5 +827,71 @@ const cxl=l0[0]+l0[2]/2,cyl=l0[1]+l0[3]/2,nd={v:[50,70],h:[70,50]}[fo];l0[2]=nd[
 sfx('ok');toast(n?'Figurinha salva':'Espaço reservado. Ainda não sai no pacotinho');aTab('fig');};}
 counts();
 </script>
+<script>
+// ===== v4.1: GOU Chama, temas por álbum, lombada nova, senha de editor =====
+const TEMA={cu:'O início de tudo','251':'O começo de uma amizade','252':'','261':'','262':'','271':''};
+ALBS.forEach(a=>{a.tema=TEMA[a.id]||'';if(a.logo==='chama'){a.topo='GOU';a.stTopo='GOU';}});
+const grpLine=A=>'GOU '+A.grupo.replace(/\n/g,' ');
+const SHADE0='<div class="shade" style="background:linear-gradient(90deg,rgba(9,20,46,.45),rgba(249,249,249,.06) 12%,transparent 40%,rgba(9,20,46,.12))"></div>';
+const SHADE2='<div class="shade" style="background:linear-gradient(90deg,rgba(9,20,46,.35),rgba(249,249,249,.08) 45%,rgba(9,20,46,.35))"></div>';
+// Lombada: GOU + nome do grupo
+shSpine=function(b){const A=b.a;if(A.status==='breve')return '<div class="vt" style="font-size:10px;letter-spacing:1.5px;color:#ECE4CB">'+esc(A.sem)+' · EM BREVE <i class="ti ti-lock" aria-hidden="true"></i></div>';
+const dark=lum(A.tec)<.5;return '<div style="position:absolute;inset:6px 4px;border:1px dashed '+A.det+';opacity:.6;border-radius:2px"></div><div class="vt ch" style="font-size:'+(A.logo==='chama'?10:11)+'px;color:'+(dark?'#ECE4CB':'#03115A')+'">'+esc(grpLine(A))+'</div><div class="an" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:7px;color:'+A.det+'">'+esc(A.sel)+'</div>';};
+// Capa do livro na estante: GOU + grupo + tema manuscrito + semestre
+shCover=function(b){const A=b.a;if(A.status==='breve')return '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ECE4CB;font-size:11px;letter-spacing:1px"><span class="an" style="font-size:22px;letter-spacing:0">'+esc(A.sem)+'</span><span style="margin-top:6px">EM BREVE</span></div>';
+const dark=lum(A.tec)<.5,txt=dark?'#ECE4CB':'#03115A',gold=A.det==='#F2C454';
+return logoImg(A,dark,'position:absolute;left:50%;top:54%;width:136px;height:136px;margin:-68px 0 0 -64px;object-fit:contain;opacity:.14')+
+'<div style="position:absolute;inset:8px 8px 8px 14px;border:1px dashed '+A.det+';opacity:.55;border-radius:4px"></div>'+
+'<div style="position:absolute;left:14px;right:6px;top:16px;text-align:center"><div'+(gold?' class="foil"':'')+' style="'+(gold?'':'color:'+A.det+';')+'font-size:7px;letter-spacing:2px;font-weight:500">ÁLBUM DE FIGURINHAS</div>'+
+'<div class="ch" style="font-size:34px;line-height:1;margin-top:10px;color:'+A.det+'">GOU</div>'+
+'<div class="ch" style="font-size:'+(A.logo==='chama'?19:21)+'px;line-height:.98;margin-top:5px;color:'+txt+'">'+escBr(A.grupo)+'</div>'+
+(A.tema?'<div class="cv" style="font-size:16px;line-height:1.05;margin-top:8px;color:'+(gold?'#F2C454':A.det)+';transform:rotate(-3deg)">'+esc(A.tema)+'</div>':'')+'</div>'+
+'<div class="an'+(gold?' foil':'')+'" style="position:absolute;bottom:14px;left:10px;right:4px;text-align:center;font-size:'+(A.sem.length>7?12:18)+'px;'+(gold?'':'color:'+A.det)+'">'+esc(A.sem)+'</div>';};
+// Capa dentro do álbum
+capaAlbum=function(){const A=BA,dark=lum(A.tec)<.5,txt=dark?'#ECE4CB':'#03115A',gold=A.det==='#F2C454',dc=gold?' class="foil"':'',ds=gold?'':'color:'+A.det+';';
+return '<div class="fab" style="position:absolute;inset:0;overflow:hidden;background-color:'+A.tec+'"><div style="position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(9,20,46,.5),rgba(249,249,249,.05) 70%,rgba(9,20,46,.2))"></div>'+
+logoImg(A,dark,'position:absolute;left:50%;top:52%;width:128px;height:128px;margin:-64px 0 0 -60px;object-fit:contain;opacity:.14')+
+'<div style="position:absolute;inset:7px 7px 7px 14px;border:.7px dashed '+A.det+';opacity:.55;border-radius:4px"></div>'+
+'<div style="position:absolute;left:12px;right:4px;top:16px;text-align:center"><div'+dc+' style="'+ds+'font-size:6px;letter-spacing:2px;font-weight:500">ÁLBUM DE FIGURINHAS</div>'+
+'<div class="ch" style="font-size:32px;line-height:1;margin-top:10px;color:'+A.det+'">GOU</div>'+
+'<div class="ch" style="font-size:'+(A.logo==='chama'?18:20)+'px;line-height:.98;margin-top:5px;color:'+txt+'">'+escBr(A.grupo)+'</div>'+
+(A.tema?'<div class="cv" style="font-size:14px;line-height:1.05;margin-top:7px;color:'+(gold?'#F2C454':A.det)+';transform:rotate(-3deg)">'+esc(A.tema)+'</div>':'')+'</div>'+
+'<div class="an'+(gold?' foil':'')+'" style="position:absolute;bottom:14px;left:9px;right:0;text-align:center;font-size:'+(A.sem.length>7?11:16)+'px;'+ds+'">'+esc(A.sem)+'</div></div>';};
+// Folha de rosto: GOU + grupo, tema numa linha manuscrita
+folhaRosto=function(){const A=BA,mk='url(&quot;'+LOGO[A.logo].a+'&quot;) center/contain no-repeat';
+return '<div style="position:absolute;left:0;top:0;width:260px;height:364px;transform:scale(.5769);transform-origin:0 0">'+
+'<div class="embw"><div class="embm" style="-webkit-mask:'+mk+';mask:'+mk+'"></div></div>'+
+'<div class="embt" style="top:164px;font-size:'+(A.logo==='chama'?15:16)+'px;letter-spacing:1px">'+esc(grpLine(A))+'</div>'+
+(A.tema?'<div class="cv" style="position:absolute;left:0;right:0;top:180px;text-align:center;font-size:17px;font-weight:700;color:#253690;transform:rotate(-2deg)">'+esc(A.tema)+'</div>':(A.logo==='sm'?'<div class="embt" style="top:184px;font-size:7px;letter-spacing:1.5px">Grupo de Oração Universitário</div>':''))+
+'<div class="tg2" style="top:206px"><div class="tp2" style="left:-14px;top:-8px"></div><div class="tp2" style="right:-14px;bottom:-6px"></div>'+
+'<div class="cp" style="font-size:10px;letter-spacing:1.5px;color:#253690">ESTE ÁLBUM PERTENCE A</div>'+
+'<div class="cv" style="font-weight:700;font-size:34px;line-height:1.05;margin-top:6px;border-bottom:1px solid rgba(3,17,90,.35);padding-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(esc(user)||'&nbsp;')+'</div></div>'+
+'<div class="stamp"><div class="cp" style="font-size:8px;letter-spacing:1px">GOU</div><div class="an" style="font-size:'+(A.sel.length>4?17:20)+'px;line-height:1;margin:2px 0">'+esc(A.sel)+'</div><div class="cp" style="font-size:7px;letter-spacing:.5px">UTFPR-CP</div></div>'+
+(A.T.rosto?'<div class="cp" style="position:absolute;left:30px;right:120px;bottom:34px;font-size:9px;color:#253690;line-height:1.5">'+escBr(A.T.rosto)+'</div>':'')+'</div>';};
+// Cartão da estante: tema em destaque
+shRenderInfo=function(){const A=SB[shSel].a,el=$('shInfoBox');el.classList.add('out');
+setTimeout(()=>{const chip=A.status==='atual'?'<span style="font:500 11px Inter;padding:3px 8px;border-radius:10px;background:#F2C454;color:#09142E;white-space:nowrap">em andamento</span>':A.status==='anterior'?'<span style="font:500 11px Inter;padding:3px 8px;border-radius:10px;background:rgba(3,17,90,.12)">anterior</span>':'<span style="font:500 11px Inter;padding:3px 8px;border-radius:10px;background:rgba(3,17,90,.08);white-space:nowrap">em breve</span>';
+const hv=A.status==='breve'?0:haveOf(A);
+const body=A.status==='breve'?'<div style="font-size:12px;margin-top:10px;line-height:1.4">Esse álbum ainda não abriu. Fica de olho no grupo.</div>':'<div style="font-size:13px;margin-top:10px;line-height:1.4">Você já colou <b style="font-weight:500">'+hv+'</b> figurinha'+(hv===1?'':'s')+(A.status==='anterior'?'. Ainda dá pra colar e trocar.':'.')+'</div>';
+el.innerHTML='<div style="position:absolute;top:-8px;left:50%;width:56px;height:16px;margin-left:-28px;background:rgba(249,249,249,.6);transform:rotate(-4deg)"></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div class="an" style="font-size:20px">'+esc(A.sem)+'</div>'+chip+'</div>'+
+(A.tema?'<div class="cv" style="font-size:22px;line-height:1.05;color:#c0303a;transform:rotate(-2deg);margin-top:4px">'+esc(A.tema)+'</div>':'')+
+'<div style="font:500 11px Inter;letter-spacing:1px;color:#253690;margin-top:4px">'+esc(grpLine(A).toUpperCase())+'</div>'+body+'<button class="bt gold" id="shOpen" style="margin-top:12px"'+(A.status==='breve'?' disabled':'')+'>'+(A.status==='breve'?'Ainda fechado':'Abrir álbum')+'</button>';
+$('shOpen').onclick=()=>{sfx('page');show('album',{a:A.id,fromShelf:1});};el.classList.remove('out');},180);};
+function shRefresh(){SB.forEach((b,i)=>{const e=shEls[i];e.children[0].innerHTML=shCover(b)+SHADE0;e.children[2].innerHTML=shSpine(b)+SHADE2;});}
+shRefresh();still();
+// ===== Senha de editor: a aba Álbum (textos do livro) só abre com ela =====
+// PROTÓTIPO: a senha de editor aqui é 1111. A senha real vai ficar só no Supabase.
+let edOK=false;const ED_PIN='1111';
+const _aTabE=aTab;aTab=function(a){if(a==='alb'&&!edOK){document.querySelectorAll('#aSeg button').forEach(b=>b.classList.toggle('on',b.dataset.a===a));const B=$('aBody');B.style.overflowY='hidden';
+B.innerHTML='<div class="card" style="margin-top:16px;text-align:center"><i class="ti ti-lock" style="font-size:30px;color:#253690" aria-hidden="true"></i><div class="an" style="font-size:22px;margin-top:8px">Só para editores</div><div style="font-size:13px;color:#253690;margin-top:8px;line-height:1.45">Temas, títulos, frases do livro, quantidade de espaços e boas-vindas só podem ser mudados com a senha de editor.</div><input class="fld" id="edPw" type="password" inputmode="numeric" placeholder="senha de editor" style="margin-top:14px;text-align:center;letter-spacing:4px"><div class="err" id="edE"></div><button class="bt gold" id="edGo" style="margin-top:6px">Desbloquear</button></div>';
+$('edPw').oninput=()=>$('edE').textContent='';
+$('edGo').onclick=()=>{if($('edPw').value!==ED_PIN){$('edE').textContent='Senha incorreta';sfx('no');$('edPw').value='';return;}edOK=true;sfx('ok');toast('Edição do livro liberada');aTab('alb');};return;}
+_aTabE(a);if(a==='alb')addTema();};
+function addTema(){const A=admA,nc=$('tNum').closest('.card'),c=document.createElement('div');c.className='card';c.style.cssText='margin-top:10px;padding:12px 14px';
+c.innerHTML='<div class="cap">Tema do álbum</div><div style="font-size:11px;color:#253690;margin-top:4px">Aparece manuscrito na capa, na estante e na folha de rosto</div><input class="fld" id="tTema" placeholder="ex.: O início de tudo">';
+nc.parentNode.insertBefore(c,nc);$('tTema').value=A.tema||'';
+$('tSave').addEventListener('click',()=>{A.tema=$('tTema').value.trim();shRefresh();});}
+const _aOut=$('aOut').onclick;$('aOut').onclick=()=>{edOK=false;_aOut();};
+</script>
 </body>
 </html>
