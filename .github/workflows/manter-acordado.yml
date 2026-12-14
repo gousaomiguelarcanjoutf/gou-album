@@ -1,18 +1,30 @@
 name: Manter Supabase acordado
-
 on:
   schedule:
-    - cron: '0 12 * * *'   # todo dia às 9h de Brasília
-  workflow_dispatch:        # permite rodar na mão pela aba Actions
-
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Chamar o Supabase
+      - name: Cutucar o Supabase
         run: |
-          curl -sf -X POST "${{ secrets.SUPABASE_URL }}/rest/v1/rpc/ping" \
+          curl -s -X POST "${{ secrets.SUPABASE_URL }}/rest/v1/rpc/ping" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Content-Type: application/json" \
-            -d '{}'
+            -H "Content-Type: application/json" -d '{}'
+      - uses: actions/checkout@v4
+      - name: Manter o GitHub ativo (uma alteração a cada ~45 dias)
+        run: |
+          ULT=$(git log -1 --format=%ct)
+          AGORA=$(date +%s)
+          if [ $((AGORA - ULT)) -gt 3888000 ]; then
+            date -u > .github/ultimo-despertar.txt
+            git config user.name "despertador-gou"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/ultimo-despertar.txt
+            git commit -m "manter o despertador ativo"
+            git push
+          fi
