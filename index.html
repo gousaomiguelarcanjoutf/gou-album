@@ -959,5 +959,21 @@ const _tabMemB=tabMem;tabMem=async function(B){await _tabMemB(B);const c=documen
 c.innerHTML='<div class="cap">Backup</div><div style="font-size:12px;color:#253690;margin-top:6px;line-height:1.4">Baixa uma cópia de tudo (sem PINs). Faça antes de zerar contas ou mudanças grandes, e guarde num lugar seguro.</div><button class="bt gold" id="bkGo" style="margin-top:10px">Baixar backup</button>';
 B.insertBefore(c,B.firstChild);$('bkGo').onclick=async()=>{const r=await nCall('nucleo_backup',{});if(!r)return;const bl=new Blob([JSON.stringify(r,null,1)],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='gou-backup-'+todayISO()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);sfx('ok');toast('Backup baixado');};};
 </script>
+<script>
+// ===== v5.4: reorganizar figurinhas (trocar duas de lugar) =====
+let reorg=false,reSel=null;
+const _tabFigR=tabFig;tabFig=async function(B){await _tabFigR(B);const L=$('aList');if(!L)return;
+const bar=document.createElement('div');bar.style.cssText='display:flex;gap:10px;align-items:center;margin-top:10px';
+bar.innerHTML='<button class="bt" id="reBt" style="width:auto;padding:9px 14px;flex:none;'+(reorg?'background:#F2C454;color:#09142E':'background:#03115A;color:#F9F9F9')+'"><i class="ti ti-arrows-sort" aria-hidden="true"></i> '+(reorg?'Concluir':'Reorganizar')+'</button><span style="font-size:11px;color:#253690;line-height:1.35">'+(reorg?'Toque numa figurinha e depois em outra: as duas trocam de lugar':'Mudar a ordem das figurinhas no álbum')+'</span>';
+L.parentNode.insertBefore(bar,L);
+$('reBt').onclick=()=>{reorg=!reorg;reSel=null;sfx('tap');aTab('fig');};
+if(!reorg)return;
+[...L.querySelectorAll('.ar')].forEach((row,i)=>{const f=FIGS[i];if(!f)return;const ic=row.querySelector('.ti-chevron-right');if(ic)ic.className='ti ti-arrows-sort';
+row.onclick=async()=>{if(!reSel){reSel={f,row};row.style.background='rgba(242,196,84,.4)';sfx('tap');return;}
+if(reSel.f.id===f.id){row.style.background='';reSel=null;return;}
+const a=reSel.f;reSel=null;row.style.background='rgba(242,196,84,.4)';
+const r=await nCall('nucleo_trocar_lugar',{p_a:a.id,p_b:f.id},'Nº '+pad2(a.numero)+' ⇄ Nº '+pad2(f.numero));
+if(r){try{await loadAlbum(admA);if(BA===admA)setBook(admA);}catch(e){}}aTab('fig');};});};
+</script>
 </body>
 </html>
