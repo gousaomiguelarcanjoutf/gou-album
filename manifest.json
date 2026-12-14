@@ -6,6 +6,6 @@
   "background_color": "#03115A",
   "theme_color": "#03115A",
   "icons": [
-    { "src": "img/icone gou.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "img/icon gou.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
