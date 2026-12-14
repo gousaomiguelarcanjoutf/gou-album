@@ -893,5 +893,13 @@ nc.parentNode.insertBefore(c,nc);$('tTema').value=A.tema||'';
 $('tSave').addEventListener('click',()=>{A.tema=$('tTema').value.trim();shRefresh();});}
 const _aOut=$('aOut').onclick;$('aOut').onclick=()=>{edOK=false;_aOut();};
 </script>
+<script>
+// ===== v4.2: logos da Chama (antiga = pomba, 2025 = chama) =====
+AB('cu').logoFile='img/logos/chama%20antigo.png';
+AB('251').logoFile='img/logos/chama%202025.png';
+logoSrc=function(A,dark){return A.logoFile||LOGO[A.logo][dark?'b':'a'];};
+const _frL=folhaRosto;folhaRosto=function(){const o=LOGO.chama.a;if(BA.logoFile)LOGO.chama.a=BA.logoFile;try{return _frL();}finally{LOGO.chama.a=o;}};
+shRefresh();still();
+</script>
 </body>
 </html>
