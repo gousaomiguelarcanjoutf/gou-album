@@ -486,7 +486,7 @@ d.onpointerup=()=>{dr=false;['zUp','zDn'].forEach(z=>$(z).classList.remove('on',
 if(mvd<6){d.style.transition='transform .3s';d.style.transform='rotate('+rt+'deg)';d.style.zIndex=i;openZoom(fdata(h));return;}
 d.style.transition='transform .55s cubic-bezier(.5,0,.3,1),opacity .55s';
 if(zone==='up'&&!h.rep){d.style.transform='translate(40px,-300px) rotate(-20deg) scale(.5)';d.style.opacity=0;setTimeout(()=>show('album',{a:h.a,j:h.j,sd:h.sd,h}),350);}
-else{if(zone==='dn'&&h.rep)toast('As trocas chegam na próxima atualização do app');else if(zone){sfx('no');toast(zone==='up'?'Essa você já colou. Guarde pra trocar':'Essa ainda falta no seu álbum');}d.style.transition='transform .6s cubic-bezier(.3,1.6,.5,1)';d.style.transform='rotate('+rt+'deg)';}zone=null;};
+else{if(zone==='dn'&&h.rep){setTimeout(()=>show('trade',{fig:h.f&&h.f.id}),300);}else if(zone){sfx('no');toast(zone==='up'?'Essa você já colou. Guarde pra trocar':'Essa ainda falta no seu álbum');}d.style.transition='transform .6s cubic-bezier(.3,1.6,.5,1)';d.style.transform='rotate('+rt+'deg)';}zone=null;};
 f.appendChild(d);});}
 
 // ================== PÁGINAS ==================
@@ -877,6 +877,53 @@ B.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{await nCall('nucle
 (async function start(){let msg='';try{msg=sessionStorage.getItem('gou_msg')||'';sessionStorage.removeItem('gou_msg');}catch(e){}if(msg)setTimeout(()=>toast(msg),500);
 if(!TOKEN)return;$('load').style.display='flex';
 try{await boot();$('load').style.display='none';$('lgCard').style.display='none';enterHome();}catch(e){$('load').style.display='none';toast(e.message);}})();
+</script>
+<style>
+#trSeg{background:rgba(249,249,249,.08)}#trSeg button{color:#ECE4CB;font-size:12px}#trSeg button.on{background:#F2C454;color:#09142E}
+.trr{display:flex;align-items:center;gap:10px;padding:12px;margin-top:10px;border-radius:6px;color:#03115A;box-shadow:0 8px 18px rgba(9,20,46,.35);touch-action:pan-y;position:relative}
+.trst{position:absolute;top:10px;font-family:Anton;font-size:18px;padding:2px 8px;border:3px solid;opacity:0;pointer-events:none}
+</style>
+<script>
+// ===== v5.1: TROCAS (recebidas, sugestões e enviadas) =====
+let TR={rec:[],env:[],sug:[]},trTab='rec',trFig=null;
+(function(){$('s-trade').innerHTML='<div class="an" style="font-size:34px">Trocas</div><div style="font-size:12px;margin-top:6px;color:#ECE4CB">só repetidas · a proposta vale 3 dias</div><div class="seg" id="trSeg" style="margin-top:12px"><button data-t="rec">Recebidas</button><button data-t="sug">Sugestões</button><button data-t="env">Enviadas</button></div><div id="trBody" style="position:absolute;left:18px;right:18px;top:142px;bottom:90px;overflow-y:auto;padding:0 4px 10px"></div>';
+document.querySelectorAll('#trSeg button').forEach(b=>b.onclick=()=>{sfx('tap');trTab=b.dataset.t;if(trTab!=='sug')trFig=null;renderTr();});
+document.querySelector('.tab button[data-tab="trade"]').insertAdjacentHTML('beforeend','<span class="bdg" id="tb" style="display:none">0</span>');})();
+function figOf(f,W,H){const it=mkItem(f,null,false);return it?figHTML(fdata(it),W,H):'<div style="width:'+W+'px;height:'+H+'px;border-radius:5px;background:#253690"></div>';}
+function miniF(f,big){const v=!(f&&f.formato==='deitada'),w=v?(big?74:44):(big?104:62),h=v?(big?104:62):(big?74:44);return '<div style="width:'+w+'px;height:'+h+'px;flex:none">'+figOf(f,w,h)+'</div>';}
+const emptyTr=m=>'<div class="paper" style="margin-top:16px;padding:18px;border-radius:6px;font-size:13px;line-height:1.5;transform:rotate(-1deg)">'+m+'</div>';
+const loadingTr='<div class="cv" style="font-size:20px;color:#ECE4CB;margin-top:20px;text-align:center">carregando…</div>';
+const dias=e=>{const d=Math.ceil((new Date(e)-Date.now())/864e5);return d<=1?'expira hoje':'expira em '+d+' dias';};
+async function loadTrocas(){const r=await rpc('minhas_trocas',{p_token:TOKEN});TR.rec=r.recebidas||[];TR.env=r.enviadas||[];const b=$('tb');if(b){b.textContent=TR.rec.length;b.style.display=TR.rec.length?'flex':'none';}}
+function renderSegTr(){document.querySelectorAll('#trSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.t===trTab);b.textContent=b.dataset.t==='rec'?'Recebidas'+(TR.rec.length?' ('+TR.rec.length+')':''):b.dataset.t==='env'?'Enviadas'+(TR.env.length?' ('+TR.env.length+')':''):'Sugestões';});}
+async function tradeIn(opt){if(opt&&opt.fig){trFig=opt.fig;trTab='sug';}$('trBody').innerHTML=loadingTr;try{await loadTrocas();}catch(e){toast(e.message);}renderTr();}
+async function depoisDaTroca(){try{await loadEstado();await loadTrocas();}catch(e){}counts();renderTr();}
+async function renderTr(){renderSegTr();const B=$('trBody');
+// ---- Sugestões ----
+if(trTab==='sug'){B.innerHTML=loadingTr;try{TR.sug=await rpc('sugestoes_troca',{p_token:TOKEN})||[];}catch(e){B.innerHTML=emptyTr(esc(e.message));return;}
+let L=TR.sug,chip='';if(trFig){L=L.filter(x=>x.dou&&x.dou.id===trFig);const nm=(L[0]&&L[0].dou.nome)||((hand.find(h=>h.f&&h.f.id===trFig)||{}).n)||'essa figurinha';
+chip='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:12px;color:#ECE4CB"><span>trocas pra <b style="font-weight:500">'+esc(nm)+'</b></span><button id="trClr" style="background:none;border:1px solid rgba(249,249,249,.35);color:#ECE4CB;border-radius:14px;padding:5px 10px;font:500 11px Inter;cursor:pointer">ver todas</button></div>';}
+B.innerHTML=chip+(L.length?L.map((x,i)=>'<div class="trr paper"><div style="flex:1;min-width:0"><div style="font-size:12px">com <b style="font-weight:500">'+esc(x.nome)+'</b></div><div style="display:flex;align-items:center;gap:8px;margin-top:8px">'+miniF(x.dou)+'<i class="ti ti-arrows-exchange" style="font-size:18px" aria-hidden="true"></i>'+miniF(x.recebo)+'</div><div style="font-size:11px;color:#253690;margin-top:8px;line-height:1.35">você dá <b style="font-weight:500">'+esc(x.dou.nome)+'</b><br>recebe <b style="font-weight:500">'+esc(x.recebo.nome)+'</b></div></div><button class="bt gold" data-p="'+i+'" style="width:auto;padding:10px 14px;flex:none">Propor</button></div>').join('')
+:emptyTr(trFig?'Por enquanto ninguém tem uma repetida que você precisa e que também precise dessa. Tenta de novo depois.':'Ainda não tem troca possível. Quando alguém tiver uma repetida que você precisa (e precisar de uma sua), ela aparece aqui.'));
+if($('trClr'))$('trClr').onclick=()=>{sfx('tap');trFig=null;renderTr();};
+B.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const x=L[+b.dataset.p];b.disabled=true;b.textContent='…';
+try{const r=await rpc('propor_troca',{p_token:TOKEN,p_minha:x.minha_repetida,p_para:x.membro_id,p_pedida:x.recebo.id});if(r.erro){toast(r.erro);sfx('no');b.disabled=false;b.textContent='Propor';return;}
+sfx('ok');toast('Proposta enviada pra '+x.nome);trFig=null;trTab='env';depoisDaTroca();}catch(e){toast(e.message);b.disabled=false;b.textContent='Propor';}});return;}
+// ---- Enviadas ----
+if(trTab==='env'){B.innerHTML=TR.env.length?TR.env.map((x,i)=>'<div class="trr paper"><div style="flex:1;min-width:0"><div style="font-size:12px">pra <b style="font-weight:500">'+esc(x.para)+'</b> · '+dias(x.expira_em)+'</div><div style="display:flex;align-items:center;gap:8px;margin-top:8px">'+miniF(x.dou)+'<i class="ti ti-arrows-exchange" style="font-size:18px" aria-hidden="true"></i>'+miniF(x.recebo)+'</div><div style="font-size:11px;color:#253690;margin-top:8px">esperando resposta</div></div><button class="bt" data-c="'+i+'" style="width:auto;padding:10px 14px;flex:none;background:none;border:1px solid rgba(3,17,90,.3);color:#03115A">Cancelar</button></div>').join(''):emptyTr('Você não tem propostas esperando resposta.');
+B.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const x=TR.env[+b.dataset.c];b.disabled=true;try{const r=await rpc('cancelar_troca',{p_token:TOKEN,p_troca:x.id});if(r.erro)toast(r.erro);else{sfx('tap');toast('Proposta cancelada. A figurinha voltou pra sua mão');}}catch(e){toast(e.message);}depoisDaTroca();});return;}
+// ---- Recebidas ----
+B.innerHTML=TR.rec.length?TR.rec.map((x,i)=>'<div class="trr paper" data-i="'+i+'" style="flex-direction:column;align-items:stretch"><div class="trst" style="right:12px;color:#2e9b5a;border-color:#2e9b5a;transform:rotate(10deg)" data-st="ok">ACEITO</div><div class="trst" style="left:12px;color:#e4574f;border-color:#e4574f;transform:rotate(-10deg)" data-st="no">RECUSO</div><div style="font-size:12px"><b style="font-weight:500">'+esc(x.de)+'</b> propõe uma troca · '+dias(x.expira_em)+'</div><div style="display:flex;justify-content:space-around;align-items:flex-end;margin-top:10px"><div style="text-align:center">'+miniF(x.recebo,true)+'<div style="font-size:11px;margin-top:6px">você recebe</div></div><i class="ti ti-arrows-exchange" style="font-size:20px;margin-bottom:30px" aria-hidden="true"></i><div style="text-align:center;opacity:.9">'+miniF(x.dou,true)+'<div style="font-size:11px;margin-top:6px">você entrega</div></div></div><div style="display:flex;gap:10px;margin-top:12px"><button class="bt" data-r="'+i+'" data-v="0" style="background:none;border:1px solid rgba(3,17,90,.3);color:#03115A;padding:10px">Recusar</button><button class="bt gold" data-r="'+i+'" data-v="1" style="padding:10px">Aceitar</button></div><div style="font-size:11px;color:#253690;text-align:center;margin-top:8px">ou arraste o cartão pro lado</div></div>').join(''):emptyTr('Nenhuma proposta pra você agora. Dá uma olhada nas sugestões!');
+async function responder(i,ok,card){const x=TR.rec[i];if(!x||card.dataset.busy)return;card.dataset.busy=1;card.style.transition='transform .35s,opacity .35s';card.style.transform='translateX('+(ok?380:-380)+'px) rotate('+(ok?18:-18)+'deg)';card.style.opacity=0;
+try{const r=await rpc('responder_troca',{p_token:TOKEN,p_troca:x.id,p_aceitar:ok});if(r.erro){toast(r.erro);sfx('no');}else if(ok){sfx('ok');burstAt($('trBody'),40);toast(x.recebo.nome+' foi pra sua mão');}else{sfx('whoosh');toast('Proposta recusada');}}catch(e){toast(e.message);}depoisDaTroca();}
+B.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>responder(+b.dataset.r,b.dataset.v==='1',b.closest('.trr')));
+B.querySelectorAll('.trr[data-i]').forEach(c=>{let x0=null,dx=0;c.onpointerdown=e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;c.style.transition='none';};
+c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)<8)return;c.setPointerCapture&&c.setPointerCapture(e.pointerId);c.style.transform='translateX('+dx+'px) rotate('+dx/16+'deg)';c.querySelector('[data-st=ok]').style.opacity=Math.max(0,dx/100);c.querySelector('[data-st=no]').style.opacity=Math.max(0,-dx/100);};
+c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(dx>90)responder(+c.dataset.i,true,c);else if(dx<-90)responder(+c.dataset.i,false,c);else{c.style.transition='transform .3s';c.style.transform='';c.querySelectorAll('.trst').forEach(s=>s.style.opacity=0);}};});}
+const _enterT=enter;enter=function(t,opt){_enterT(t,opt);if(t==='trade')tradeIn(opt);};
+const _loginT=login;login=function(){_loginT();loadTrocas().catch(()=>{});};
+if(TOKEN)setTimeout(()=>loadTrocas().catch(()=>{}),2000);
+setInterval(()=>{if(TOKEN&&document.visibilityState==='visible')loadTrocas().catch(()=>{});},60000);
 </script>
 </body>
 </html>
