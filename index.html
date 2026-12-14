@@ -975,5 +975,34 @@ const a=reSel.f;reSel=null;row.style.background='rgba(242,196,84,.4)';
 const r=await nCall('nucleo_trocar_lugar',{p_a:a.id,p_b:f.id},'Nº '+pad2(a.numero)+' ⇄ Nº '+pad2(f.numero));
 if(r){try{await loadAlbum(admA);if(BA===admA)setBook(admA);}catch(e){}}aTab('fig');};});};
 </script>
+<script>
+// ===== v5.5: esconder repetidas da mão (pasta de repetidas) =====
+let hideRep=true;try{hideRep=localStorage.getItem('gou_rep')!=='mostrar';}catch(e){}
+const _drawHandR=drawHand;
+drawHand=function(anim){const all=hand,reps=all.filter(h=>h.rep);
+if(hideRep){hand=all.filter(h=>!h.rep);try{_drawHandR(anim);}finally{hand=all;}}else _drawHandR(anim);
+const nv=all.length-reps.length,hn=$('hn');
+hn.innerHTML=(nv?nv+(nv>1?' novas':' nova'):'')+(reps.length?(nv?' · ':'')+'<button id="repBt" style="background:none;border:0;color:#F2C454;font:500 12px Inter;cursor:pointer;text-decoration:underline dotted;padding:0">'+reps.length+' repetida'+(reps.length>1?'s':'')+'</button>':'');
+if($('repBt'))$('repBt').onclick=()=>{sfx('tap');abrirRepetidas();};
+if(hideRep&&!nv&&reps.length){$('fan').innerHTML='<div class="cv" style="position:absolute;inset:34px 0;text-align:center;font-size:21px;color:#ECE4CB;line-height:1.2">nenhuma nova pra colar<br><span style="font-size:17px;color:#F2C454">suas repetidas estão guardadas pra troca</span></div>';}};
+(function(){const m=document.createElement('div');m.id='repP';m.style.cssText='display:none;position:absolute;inset:0;z-index:86';
+m.innerHTML='<div id="repBg" style="position:absolute;inset:0;background:rgba(9,20,46,.75)"></div><div class="paper" style="position:absolute;left:14px;right:14px;top:70px;bottom:20px;padding:18px 16px;border-radius:10px;box-shadow:0 20px 40px rgba(9,20,46,.5);display:flex;flex-direction:column">'+
+'<div style="display:flex;justify-content:space-between;align-items:center"><div class="an" style="font-size:24px">Repetidas</div><button id="repX" class="rb" style="width:34px;height:34px;background:#03115A;color:#F9F9F9;font-size:15px" aria-label="Fechar"><i class="ti ti-x"></i></button></div>'+
+'<div style="font-size:12px;color:#253690;margin-top:6px;line-height:1.4">Guardadas pra trocar. Toque em <b style="font-weight:500">Trocar</b> pra ver quem precisa delas.</div>'+
+'<label style="display:flex;gap:8px;align-items:center;font-size:12px;margin-top:10px"><input type="checkbox" id="repShow"> mostrar as repetidas na mão também</label>'+
+'<div id="repL" style="flex:1;overflow-y:auto;margin-top:10px"></div></div>';
+ph.appendChild(m);
+const fechar=()=>{m.style.display='none';};
+$('repBg').onclick=$('repX').onclick=()=>{sfx('tap');fechar();};
+$('repShow').onchange=()=>{hideRep=!$('repShow').checked;try{localStorage.setItem('gou_rep',hideRep?'esconder':'mostrar');}catch(e){}sfx('tap');drawHand();};})();
+function abrirRepetidas(){const grupos={};hand.filter(h=>h.rep&&h.f).forEach(h=>{const k=h.f.id;(grupos[k]=grupos[k]||{h,n:0}).n++;});
+const L=Object.values(grupos).sort((a,b)=>b.n-a.n||a.h.f.numero-b.h.f.numero);$('repShow').checked=!hideRep;
+$('repL').innerHTML=L.length?L.map((g,i)=>{const o=shp(g.h),w=o==='v'?40:56,hh=o==='v'?56:40,A=AB(g.h.a);
+return '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(3,17,90,.1)"><div style="width:56px;display:flex;justify-content:center;flex:none">'+figHTML(fdata(g.h),w,hh)+'</div><div style="flex:1;min-width:0;font-size:13px"><b style="font-weight:500">'+esc(g.h.n)+'</b> <span style="color:#A87A22;font-weight:500">×'+g.n+'</span><br><span style="font-size:11px;color:#253690">nº '+pad2(g.h.f.numero)+' · '+esc(A?A.sem:'')+'</span></div><button class="bt gold" data-rt="'+i+'" style="width:auto;padding:8px 12px;flex:none;font-size:12px">Trocar</button></div>';}).join('')
+:'<div style="font-size:13px;color:#253690;margin-top:10px">Você não tem repetidas agora.</div>';
+$('repL').querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{const g=L[+b.dataset.rt];$('repP').style.display='none';show('trade',{fig:g.h.f.id});});
+$('repP').style.display='block';}
+if(cur==='home')drawHand();
+</script>
 </body>
 </html>
